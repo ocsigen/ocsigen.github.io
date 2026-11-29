@@ -186,15 +186,34 @@ A short checklist for an existing application:
 {- [Unsafe.data] built on the client is now parsed as HTML, as on the server,
    so it must never contain user input that was not sanitized.}}
 
+{1 Documentation}
+
+All the documentation is now on ocaml.org, as well as on ocsigen.org. The
+manuals were rewritten as odoc pages, so the manual and the API of each
+library are the documentation of its opam package:
+{{:https://ocaml.org/p/eliom/latest/doc/index.html}Eliom},
+{{:https://ocaml.org/p/ocsigen-start/latest/doc/index.html}Ocsigen Start}
+and
+{{:https://ocaml.org/p/ocsigen-toolkit/latest/doc/index.html}Ocsigen Toolkit}.
+
+The tutorial, which goes from a first application to advanced features, has
+its own opam package, [ocsigen]. Its documentation on ocaml.org is
+{{:https://ocaml.org/p/ocsigen/latest/doc/index.html}the tutorial}, and
+installing it installs the whole stack that the tutorial uses. The tutorial
+is also on {{:/tuto/latest/}ocsigen.org}.
+
 {1 Getting it}
 
 Eliom 13 needs OCaml 4.14 or later, and Ocsigen Start 9 needs OCaml 5.1 or
-later.
+later. The simplest way to get the whole stack is the [ocsigen] package:
 
 {[
 $ opam update
-$ opam install eliom ocsigen-start
+$ opam install ocsigen
 ]}
+
+You can also install only what you need, for example
+[opam install eliom].
 
 To start a new project, generate it, then install its dependencies:
 
@@ -204,7 +223,4 @@ $ eliom-distillery -name mysite -template os   # with Ocsigen Start
 $ cd myapp && opam install --deps-only .
 ]}
 
-The README of the generated project explains the next steps. The manuals and
-API documentation are on ocsigen.org, for {{:/eliom/}Eliom},
-{{:/ocsigen-start/}Ocsigen Start} and {{:/ocsigen-toolkit/}Ocsigen Toolkit},
-and on ocaml.org.
+The README of the generated project explains the next steps.
