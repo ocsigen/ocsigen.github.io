@@ -3,9 +3,17 @@
   <title>Ocsigen Blog</title>
   <link href="https://ocsigen.org/feed.xml" rel="self" />
   <link href="https://ocsigen.org" />
-  <updated>2026-09-24T00:00:00+00:00</updated>
+  <updated>2026-11-29T00:00:00+00:00</updated>
   <id>https://ocsigen.org/</id>
   <author><name>Ocsigen Project</name></author>
+  <entry>
+    <title>Eliom 13, Ocsigen Start 9 and Ocsigen Toolkit 5</title>
+    <link href="https://ocsigen.org/blog/posts/eliom-13-ocsigen-start-9-ocsigen-toolkit-5.html" />
+    <updated>2026-11-29T00:00:00+00:00</updated>
+    <id>https://ocsigen.org/blog/posts/eliom-13-ocsigen-start-9-ocsigen-toolkit-5.html</id>
+    <author><name>The Ocsigen team</name></author>
+    <summary type="html">Eliom 13, Ocsigen Start 9 and Ocsigen Toolkit 5 are out. They are released together, as one modernized stack: hierarchical module names everywhere, a shared build system, new project templates, persistent data stored as JSON instead of Mars…</summary>
+  </entry>
   <entry>
     <title>Ocsigen Server 8.0.0: one command, and a modernized API</title>
     <link href="https://ocsigen.org/blog/posts/ocsigenserver-8.0.0.html" />
