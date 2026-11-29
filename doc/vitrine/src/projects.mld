@@ -84,6 +84,22 @@ Type-safe internationalization: translation functions generated at compile time.
 
 {%wodoc:end%}{%wodoc:end%}
 
+{%wodoc:a class=main-page-project-link href=https://ocaml.org/p/ocsigen-ppx-rpc%}{%wodoc:div class=main-page-project%}
+
+{2 ocsigen-ppx-rpc}
+
+Server functions defined with [let%rpc], callable from the client.
+
+{%wodoc:end%}{%wodoc:end%}
+
+{%wodoc:a class=main-page-project-link href=https://ocaml.org/p/ocsigen-dune-rules%}{%wodoc:div class=main-page-project%}
+
+{2 ocsigen-dune-rules}
+
+Generates the dune rules that build Eliom client-server applications and libraries.
+
+{%wodoc:end%}{%wodoc:end%}
+
 {%wodoc:a class=main-page-project-link href=/wodoc/%}{%wodoc:div class=main-page-project%}
 
 {2 Wodoc}
