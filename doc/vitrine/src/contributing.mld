@@ -30,10 +30,11 @@ Do not hesitate to ask for help if you experience any trouble.
 + [git tag <version>] then [git push --tags]
 + Create a release on GitHub.
 + [opam publish] and wait for the package to be accepted.
-
-+ Add a file in directory [_posts] of repository [ocsigen.github.io]
-on Github to create a blog post that will be published on OCaml Planet
-and Twitter's OCaml page
++ Announce the release on the {{:/blog/}blog}: add a file
+[doc/blog/posts/YYYY-MM-DD-slug.mld] to repository [ocsigen.github.io] and
+open a pull request (its [README.md] explains the format). The blog's Atom
+feed is followed by {{:https://ocaml.org/ocaml-planet}OCaml Planet}, which
+shows the first paragraph of the post.
 
 {1 Local documentation generation}
 
@@ -53,12 +54,16 @@ and the opam switch it needs.
 
 The vitrine (this site's home, projects, install, credits, papers, contributing)
 lives in repository [ocsigen.github.io], branch [master], directory
-[doc/vitrine/] ([.mld] sources). The two archived projects served directly from
-this repository, [ocsimore] and [html_of_wiki], live in [doc/ocsimore/] and
-[doc/html_of_wiki/]. A GitHub Action ([.github/workflows/doc.yml]) rebuilds them
-with wodoc on every push to [master] — nothing to run by hand. Every other
-(active) project builds and publishes its own documentation to its own
-[gh-pages] branch, served at [ocsigen.org/<project>/].
+[doc/vitrine/] ([.mld] sources), and the blog in [doc/blog/]. A GitHub Action
+([.github/workflows/doc.yml]) rebuilds both with wodoc on every push to
+[master], so there is nothing to run by hand. Every other project publishes
+its own documentation on its own [gh-pages] branch, served at
+[ocsigen.org/<project>/]. The active projects build it with their own GitHub
+Action. The two archived projects, [ocsimore] and [html_of_wiki], keep their
+sources in this repository ([doc/ocsimore/] and [doc/html_of_wiki/]), but no
+workflow rebuilds them: they are rebuilt by hand and committed to the
+[gh-pages] branch of their own repository (see the [README.md] of
+[ocsigen.github.io]).
 
 {%wodoc:end%}
 {%wodoc:end%}
