@@ -1215,6 +1215,16 @@ div.img-col-width-400 img {
   width: 100%;
 }
 
+/* The top menu needs about 1110px of window width next to the logo, the
+   search box and the drawer button, and about 1200px on project pages, where
+   the project name follows the logo. On narrower screens it would cover them:
+   hide it there, the drawer has the same entries. */
+@media (max-width: 1199px) {
+  .page-header .mainmenu {
+    visibility: hidden;
+  }
+}
+
 /****** Mobile version ******/
 @media (max-width: 720px) {
   .smallscreen {
