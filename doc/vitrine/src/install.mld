@@ -3,6 +3,19 @@
 All Ocsigen packages are available via {{:https://opam.ocaml.org/}opam}, the
 OCaml package manager.
 
+{2 The whole stack, with the tutorial}
+
+The [ocsigen] package installs the libraries the
+{{:/tuto/latest/}tutorial} uses: Eliom, Ocsigen Server, Ocsigen Start,
+Ocsigen Toolkit, and Ocsipersist with its SQLite and PostgreSQL backends.
+
+{@sh[
+$ opam install ocsigen
+]}
+
+Ocsigen Start also needs a PostgreSQL server for the applications it
+generates.
+
 {2 Full-stack Web and mobile apps}
 
 For client-server applications with mobile support, start with
