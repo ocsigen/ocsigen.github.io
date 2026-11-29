@@ -5,7 +5,8 @@
 # ocsigen.org/<repo>/ takes precedence over a same-named dir here, so hosting them
 # in this repo did not work). Their wodoc sources still live in doc/ocsimore and
 # doc/html_of_wiki; rebuild + push to the respective gh-pages when they change.
-# This workflow only covers the vitrine, which lives in THIS repo.
+# This workflow only covers the vitrine, which lives in THIS repo, and the
+# sitemap of the whole site.
 # GitHub Pages serves the repo (no Jekyll: a .nojekyll at the root makes it serve
 # the files as-is), so the generated pages are committed back to master (with
 # [skip ci] to avoid retriggering this workflow).
@@ -14,6 +15,9 @@ name: Documentation
 on:
   push:
     branches: [master]
+  # weekly, so that the sitemap follows the releases of the projects
+  schedule:
+    - cron: "17 4 * * 1"
   workflow_dispatch: {}
 
 # Serialise: this workflow commits the rebuilt vitrine back to master, so two runs
@@ -69,7 +73,7 @@ jobs:
         run: |
           ( cd doc/vitrine && OUT="$PWD/../.." opam exec -- bash build.sh )
 
-      - name: Commit the regenerated pages to master
+      - name: Commit the regenerated pages
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -78,4 +82,53 @@ jobs:
                      intro.md index.md projects.md install.md credits.md \
                      papers.md contributing.md llms.txt
           git diff --cached --quiet || git commit -m "Rebuild vitrine + blog [skip ci]"
-          git push
+
+      # The sitemap lists the pages of ocsigen.org: the site root, from this
+      # repository, and the docs of each project that llms.txt indexes, at the
+      # version it indexes (`latest`, or `dev` before a first release), from
+      # the project's gh-pages branch. From this repository, it leaves out the
+      # doc/ sources, intro.html (a duplicate of the home page), and the
+      # directories named after a project, which its own site shadows. The
+      # project trees are listed through the GitHub API, which gives the size
+      # of each file, so nothing is downloaded: wodoc keeps the HTML pages and
+      # leaves out the small redirection stubs. A failure here keeps the
+      # previous sitemap and does not hold back the pages committed above.
+      - name: Build the sitemap
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          projects=$(sed -n 's#.*(https://ocsigen\.org/\([^/]*\)/\(latest\|dev\)/llms\.txt).*#\1 \2#p' llms.txt)
+          if [ -z "$projects" ]; then
+            echo "no project found in llms.txt" >&2; exit 1
+          fi
+          { printf '\tdoc/\n\tintro.html\n'
+            awk '{ print "\t" $1 "/" }' <<<"$projects"
+          } > "$dir/excluded"
+          git ls-files --format='%(objectsize)%x09%(path)' \
+            | grep -v -F -f "$dir/excluded" > "$dir/root.lst"
+          args=(--listing "=$dir/root.lst")
+          while read -r p d; do
+            v=$d
+            if [ "$d" = latest ]; then
+              v=$(gh api "repos/ocsigen/$p/contents/latest?ref=gh-pages" \
+                    --jq 'if .type == "symlink" then .target
+                          else error("latest is not a symlink") end')
+            fi
+            gh api "repos/ocsigen/$p/git/trees/gh-pages:$v?recursive=1" \
+              --jq 'if .truncated then error("truncated tree") else
+                     .tree[] | select(.type == "blob") | "\(.size)\t\(.path)" end' \
+              > "$dir/$p.lst"
+            args+=(--listing "$p/$d=$dir/$p.lst")
+          done <<<"$projects"
+          opam exec -- wodoc sitemap --base https://ocsigen.org "${args[@]}" \
+            > "$dir/sitemap.xml"
+          mv "$dir/sitemap.xml" sitemap.xml
+          echo "sitemap.xml: $(grep -c '<loc>' sitemap.xml) pages"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "Rebuild the sitemap [skip ci]"
+
+      - name: Push to master
+        run: git push
