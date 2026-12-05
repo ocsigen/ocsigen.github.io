@@ -42,15 +42,23 @@ Declarative events and signals (FRP) for incremental, reactive data.
 
 Type-safe internationalization: translation functions generated at compile time.
 
+### [ocsigen-ppx-rpc](https://ocaml.org/p/ocsigen-ppx-rpc)
+
+Server functions defined with `let%rpc`, callable from the client.
+
+### [ocsigen-dune-rules](https://ocaml.org/p/ocsigen-dune-rules)
+
+Generates the dune rules that build Eliom client-server applications and libraries.
+
 ### [Wodoc](/wodoc/)
 
 Build complete styled websites from your odoc documentation.
 
-## Experimental projects
+## Older and experimental projects
 
 ### [Macaque](https://github.com/ocsigen/macaque)
 
-An experimental language for type-safe database queries.
+An experimental language for type-safe database queries. (unmaintained)
 
 ### [Ocsimore](/ocsimore/)
 
@@ -78,7 +86,7 @@ An OCaml virtual machine in Javascript. (unmaintained)
 
 ### [Ocsforge](https://github.com/ocsigen/ocsforge)
 
-Ocsimore module implementing collaborative development tools (forge).
+Ocsimore module implementing collaborative development tools (forge). (unmaintained)
 
 ### [Occduce](/occduce)
 

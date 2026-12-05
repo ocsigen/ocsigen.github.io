@@ -6,9 +6,9 @@ Gabriel Radanne \- Jérôme Vouillon<br/> *Tierless modules*<br/> Unpublished<br
 
 Gabriel Radanne \- Jérôme Vouillon<br/> *Tierless Web Programming in the Large*<br/> The Web conference \- Web programming track \- 2018<br/> **[author version](https://www.irif.fr/~gradanne/papers/eliom/web2018.pdf)**
 
-Gabriel Radanne , Jérôme Vouillon, and Vincent Balat<br/> *Eliom: A core ML language for tierless Web programming*<br/> 28th symposium on Implementation and Application of Functional Languages, APLAS 2016, Hanoi, Vietnam, 2016<br/> **[pdf](https://www.irif.fr/_media/users/balat/2016aplas-eliom.pdf)** **[bib](https://www.irif.fr/~balat/publications/balat.bib)**
+Gabriel Radanne, Jérôme Vouillon, and Vincent Balat<br/> *Eliom: A core ML language for tierless Web programming*<br/> 14th Asian Symposium on Programming Languages and Systems, APLAS 2016, Hanoi, Vietnam, 2016<br/> **[pdf](https://www.irif.fr/_media/users/balat/2016aplas-eliom.pdf)** **[bib](https://www.irif.fr/~balat/publications/balat.bib)**
 
-Gabriel Radanne, Vincent Balat, Jérôme Vouillon and Vasilis Papavasileiou<br/> *Eliom: tierless Web programming from the ground up*<br/> 14th Asian Symposium on Programming Languages and Systems, IFL 2016, KU Leuven, Belgium 2016<br/> **[bib](https://www.irif.fr/~balat/publications/balat.bib)**
+Gabriel Radanne, Vincent Balat, Jérôme Vouillon and Vasilis Papavasileiou<br/> *Eliom: tierless Web programming from the ground up*<br/> 28th Symposium on Implementation and Application of Functional Languages, IFL 2016, KU Leuven, Belgium, 2016<br/> **[bib](https://www.irif.fr/~balat/publications/balat.bib)**
 
 Vincent Balat<br/> *Rethinking Web interaction: theory and implementation*<br/> International Journal on Advances in Internet Technologies, vol 7, 2014<br/> **[pdf](https://www.irif.fr/~balat/publications/2014balat-rethinking2.pdf)** **[bib](https://www.irif.fr/~balat/publications/balat.bib)**
 

@@ -103,7 +103,7 @@ The tutorial, which goes from a first application to advanced features, has its 
 
 ## Getting it
 
-Eliom 13 needs OCaml 4\.14 or later, and Ocsigen Start 9 needs OCaml 5\.1 or later. The simplest way to get the whole stack is the `ocsigen` package:
+Eliom 13 needs OCaml 4\.14 or later, and Ocsigen Start 9 needs OCaml 5\.1 or later. The simplest way to get the whole stack is the [`ocsigen` package](https://ocaml.org/p/ocsigen), which includes Ocsigen Start:
 
 ```ocaml
 $ opam update
@@ -111,11 +111,11 @@ $ opam install ocsigen
 ```
 You can also install only what you need, for example `opam install eliom`.
 
-To start a new project, generate it, then install its dependencies:
+To start a new project, generate it with the `app` or `os` template, then install its dependencies:
 
 ```ocaml
 $ eliom-distillery -name myapp -template app   # Eliom only
-$ eliom-distillery -name mysite -template os   # with Ocsigen Start
+$ eliom-distillery -name myapp -template os    # or with Ocsigen Start
 $ cd myapp && opam install --deps-only .
 ```
 The README of the generated project explains the next steps.
