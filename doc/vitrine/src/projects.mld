@@ -84,6 +84,22 @@ Type-safe internationalization: translation functions generated at compile time.
 
 {%wodoc:end%}{%wodoc:end%}
 
+{%wodoc:a class=main-page-project-link href=https://ocaml.org/p/ocsigen-ppx-rpc%}{%wodoc:div class=main-page-project%}
+
+{2 ocsigen-ppx-rpc}
+
+Server functions defined with [let%rpc], callable from the client.
+
+{%wodoc:end%}{%wodoc:end%}
+
+{%wodoc:a class=main-page-project-link href=https://ocaml.org/p/ocsigen-dune-rules%}{%wodoc:div class=main-page-project%}
+
+{2 ocsigen-dune-rules}
+
+Generates the dune rules that build Eliom client-server applications and libraries.
+
+{%wodoc:end%}{%wodoc:end%}
+
 {%wodoc:a class=main-page-project-link href=/wodoc/%}{%wodoc:div class=main-page-project%}
 
 {2 Wodoc}
@@ -94,7 +110,7 @@ Build complete styled websites from your odoc documentation.
 
 {%wodoc:end%}
 
-{1 Experimental projects}
+{1 Older and experimental projects}
 
 {%wodoc:div class=main-page-projects%}
 
@@ -102,7 +118,7 @@ Build complete styled websites from your odoc documentation.
 
 {2 Macaque}
 
-An experimental language for type-safe database queries.
+An experimental language for type-safe database queries. (unmaintained)
 
 {%wodoc:end%}{%wodoc:end%}
 
@@ -158,7 +174,7 @@ An OCaml virtual machine in Javascript. (unmaintained)
 
 {2 Ocsforge}
 
-Ocsimore module implementing collaborative development tools (forge).
+Ocsimore module implementing collaborative development tools (forge). (unmaintained)
 
 {%wodoc:end%}{%wodoc:end%}
 

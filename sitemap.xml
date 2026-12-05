@@ -3,7 +3,7 @@
   <!-- Homepage -->
   <url><loc>https://ocsigen.org/</loc></url>
 
-  <!-- Main sections (vitrine, built from doc/vitrine/*.mld into the site root) -->
+  <!-- Main sections (vitrine, built from doc/vitrine/src/*.mld into the site root) -->
   <url><loc>https://ocsigen.org/projects.html</loc></url>
   <url><loc>https://ocsigen.org/install.html</loc></url>
   <url><loc>https://ocsigen.org/papers.html</loc></url>
@@ -24,8 +24,11 @@
   <url><loc>https://ocsigen.org/ocsigen-i18n/</loc></url>
   <url><loc>https://ocsigen.org/ocsimore/</loc></url>
   <url><loc>https://ocsigen.org/tuto/</loc></url>
+  <url><loc>https://ocsigen.org/wodoc/</loc></url>
 
-  <!-- Demos and talks -->
-  <url><loc>https://ocsigen.org/graffiti/</loc></url>
+  <!-- Blog (built from doc/blog/posts/*.mld into /blog/) -->
+  <url><loc>https://ocsigen.org/blog/</loc></url>
+
+  <!-- Talks -->
   <url><loc>https://ocsigen.org/talks/tutochat.html</loc></url>
 </urlset>

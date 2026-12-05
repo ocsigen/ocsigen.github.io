@@ -1,11 +1,12 @@
 # Build the vitrine (home + projects/install/credits/papers/contributing) from
-# doc/vitrine/*.mld into the site root, on every push to master.
+# doc/vitrine/src/*.mld into the site root, and the blog from doc/blog into
+# /blog/ and /feed.xml, on every push to master.
 # Every project — including the archived ocsimore and html_of_wiki — publishes its
 # own documentation to its OWN repo's gh-pages branch (a project page at
 # ocsigen.org/<repo>/ takes precedence over a same-named dir here, so hosting them
 # in this repo did not work). Their wodoc sources still live in doc/ocsimore and
 # doc/html_of_wiki; rebuild + push to the respective gh-pages when they change.
-# This workflow only covers the vitrine, which lives in THIS repo.
+# This workflow only covers the vitrine and the blog, which live in THIS repo.
 # GitHub Pages serves the repo (no Jekyll: a .nojekyll at the root makes it serve
 # the files as-is), so the generated pages are committed back to master (with
 # [skip ci] to avoid retriggering this workflow).
