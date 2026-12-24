@@ -1343,7 +1343,7 @@ div.img-col-width-400 img {
 
 @media (min-width: 1200px) {
   body {
-    background-image: url("/img/ocsigen-bubbles-large.png");
+    background-image: url("/img/ocsigen-bubbles-large.svg");
     background-repeat: no-repeat;
     background-position: -800px 0;
     background-attachment: fixed;

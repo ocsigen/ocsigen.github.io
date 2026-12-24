@@ -110,6 +110,6 @@ a.wodoc-blog-title {
 }
 @media (min-width: 1200px) {
   body {
-    background-image: url("../img/ocsigen-bubbles-large.png");
+    background-image: url("../img/ocsigen-bubbles-large.svg");
   }
 }
