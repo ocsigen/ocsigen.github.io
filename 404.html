@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- Page served by GitHub Pages for any missing path of ocsigen.org, at any
+     depth: every link and asset is root-absolute. Hand-written, not generated
+     by wodoc. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Page not found · Ocsigen</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Work+Sans:400,600&amp;display=swap"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Work Sans", sans-serif;
+    color: #fff;
+    overflow: hidden;
+    /* Deep water: light from the surface above, dark navy below. */
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(64, 190, 255, 0.35), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 55%, rgba(16, 120, 210, 0.25), transparent 75%),
+      linear-gradient(180deg, #06305f 0%, #032447 45%, #001a39 100%);
+  }
+
+  /* Light rays falling from the surface. */
+  .rays {
+    position: fixed; inset: -10% -20% 30% -20%;
+    pointer-events: none;
+    background:
+      linear-gradient(100deg, transparent 30%, rgba(160, 225, 255, 0.07) 34%, transparent 40%),
+      linear-gradient(80deg, transparent 52%, rgba(160, 225, 255, 0.06) 56%, transparent 62%),
+      linear-gradient(95deg, transparent 64%, rgba(160, 225, 255, 0.05) 67%, transparent 72%),
+      linear-gradient(86deg, transparent 16%, rgba(160, 225, 255, 0.05) 19%, transparent 24%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  }
+
+  /* Small bubbles rising in the background: HTML elements animated with
+     transform only, so the browser moves them on the GPU. */
+  .rising { position: fixed; inset: 0; pointer-events: none; }
+  .rising span {
+    position: absolute; bottom: -60px; left: var(--x);
+    width: var(--s); height: var(--s); border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%,
+      rgba(255, 255, 255, 0.85) 0 8%, rgba(150, 220, 255, 0.35) 22%,
+      rgba(40, 170, 240, 0.12) 60%, rgba(40, 170, 240, 0.35) 100%);
+    box-shadow: inset 0 0 0 1px rgba(170, 230, 255, 0.25);
+    opacity: 0.8;
+    animation: rise var(--t) linear var(--d) infinite;
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(calc(var(--w) * 1), -30vh); }
+    50%  { transform: translate(calc(var(--w) * -0.6), -60vh); }
+    75%  { transform: translate(calc(var(--w) * 0.8), -90vh); }
+    100% { transform: translate(0, calc(-100vh - 120px)); }
+  }
+
+  main {
+    position: relative;
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: clamp(8px, 2.5vh, 28px);
+    padding: 3vh 4vw;
+  }
+
+  /* The animated logo, with the message set in its white disc. */
+  .logo {
+    position: relative;
+    width: min(92vw, calc(78vh * 1096 / 924), 1000px);
+    width: min(92vw, calc(78svh * 1096 / 924), 1000px);
+    aspect-ratio: 1096 / 924;
+    container-type: inline-size;
+  }
+  .logo::before {           /* soft glow of the drop in the water */
+    content: ""; position: absolute; inset: 8% 10% 6% 6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(70, 200, 255, 0.35), transparent);
+  }
+  .logo img { position: relative; display: block; width: 100%; height: 100%; }
+  .message {
+    position: absolute;
+    /* centre and width of the white disc in the drawing (1096x924) */
+    left: 46.2%; top: 49.5%; width: 34%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #0b3f7d;
+  }
+  .message h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 15cqw;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    background: linear-gradient(160deg, #1f93d6 0%, #0d5fae 55%, #0a3a78 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .message p {
+    margin: 1.6cqw 0 0;
+    font-size: max(2.1cqw, 11px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: #234f86;
+  }
+  .message a {
+    display: inline-block;
+    margin-top: 2.6cqw;
+    padding: max(1.1cqw, 6px) max(2.6cqw, 14px);
+    border-radius: 999px;
+    font-size: max(1.9cqw, 12px);
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    text-decoration: none;
+    background: linear-gradient(180deg, #1a8ad6, #0868b4);
+    box-shadow: 0 0.4cqw 1.4cqw rgba(9, 110, 200, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .message a:hover, .message a:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0.7cqw 1.8cqw rgba(9, 110, 200, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .message a:focus-visible { outline: 3px solid #0b3f7d; outline-offset: 3px; }
+  .message .short { display: none; }
+  /* On a small screen the disc is narrow: keep the text readable, shorten the button. */
+  @container (max-width: 560px) {
+    .message .long { display: none; }
+    .message .short { display: inline; }
+  }
+  /* Very narrow (small phone, high zoom): let the text shrink with the disc. */
+  @container (max-width: 320px) {
+    .message p { font-size: 3.4cqw; }
+    .message a { font-size: 3.6cqw; padding: 1.5cqw 3.5cqw; }
+  }
+
+  .wordmark { display: block; opacity: 0.9; transition: opacity 0.2s ease; }
+  .wordmark:hover, .wordmark:focus-visible { opacity: 1; }
+  .wordmark:focus-visible { outline: 2px solid #7fd6ff; outline-offset: 4px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .wordmark img { display: block; width: clamp(110px, 14vw, 190px); height: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rising { display: none; }
+    .message a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div>
+<div class="rising" aria-hidden="true">
+  <span style="--x: 6%;  --s: 14px; --t: 19s; --d: -3s;  --w: 18px"></span>
+  <span style="--x: 13%; --s: 8px;  --t: 14s; --d: -9s;  --w: -12px"></span>
+  <span style="--x: 21%; --s: 22px; --t: 24s; --d: -15s; --w: 24px"></span>
+  <span style="--x: 29%; --s: 10px; --t: 17s; --d: -6s;  --w: -16px"></span>
+  <span style="--x: 37%; --s: 6px;  --t: 12s; --d: -2s;  --w: 10px"></span>
+  <span style="--x: 58%; --s: 12px; --t: 18s; --d: -11s; --w: -20px"></span>
+  <span style="--x: 66%; --s: 26px; --t: 27s; --d: -20s; --w: 22px"></span>
+  <span style="--x: 74%; --s: 9px;  --t: 15s; --d: -7s;  --w: -14px"></span>
+  <span style="--x: 82%; --s: 16px; --t: 21s; --d: -13s; --w: 16px"></span>
+  <span style="--x: 90%; --s: 7px;  --t: 13s; --d: -4s;  --w: -10px"></span>
+  <span style="--x: 95%; --s: 20px; --t: 25s; --d: -17s; --w: -18px"></span>
+  <span style="--x: 48%; --s: 11px; --t: 20s; --d: -10s; --w: 14px"></span>
+</div>
+<main>
+  <div class="logo">
+    <img src="/img/ocsigen-bubbles-animated.svg" alt=""/>
+    <div class="message">
+      <h1>404<span class="visually-hidden"> Page not found</span></h1>
+      <p>This page has drifted away.</p>
+      <a href="/"><span class="long">Back to the home page</span><span class="short">Home page</span></a>
+    </div>
+  </div>
+  <a class="wordmark" href="/"><img src="/img/ocsigen-white.svg" alt="Ocsigen"/></a>
+</main>
+</body>
+</html>
