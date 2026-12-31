@@ -1208,6 +1208,16 @@ div.img-col-width-400 img {
   width: 100%;
 }
 
+/* A paragraph set apart from the text with {%wodoc:@ class=callout%}, such as
+   the pointer to the tutorial at the top of the Eliom, Start and Toolkit
+   manuals. */
+p.callout {
+  padding: 0.8em 1em;
+  border-left: 5px solid #64caff;
+  border-radius: 4px;
+  background-color: #eef8ff;
+}
+
 /* The top menu needs about 1110px of window width next to the logo, the
    search box and the drawer button, and about 1200px on project pages, where
    the project name follows the logo. On narrower screens it would cover them:
