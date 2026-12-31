@@ -462,18 +462,13 @@ pre[class*="language-"].main-page-section-js_of_ocaml-js {
   transform: rotateZ(45deg);
 }
 
-.darkcode .token.number {
+.darkcode .hljs-number {
   color: #ffaa99;
 }
 
-.darkcode .token.keyword {
+.darkcode .hljs-keyword {
   color: #63caff;
   /* light blue */
-}
-
-.darkcode .token.operator {
-  background-color: transparent;
-  color: #ddccbb;
 }
 
 .main-page-section-about {
