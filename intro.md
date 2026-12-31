@@ -70,6 +70,10 @@ function(d){var b=d,c=1,a=1;for(;;){if(0===b)return a;var b=b-1|0,e=a+c|0,c=a,a=
 
 ➔
 
+**You can even do without a server.** This guided tour shows how: it is a single OCaml program, running in your browser and published as static files.
+
+[Take the tour](/client-only-examples/)
+
 ## Main projects
 
 ### [Js\_of\_ocaml](/js_of_ocaml/)
