@@ -625,6 +625,15 @@ pre code,
   margin: 0;
 }
 
+/* ---- Embedded pages (wodoc's iframe directive), such as live demos ---- */
+.rightcol iframe {
+  display: block;
+  max-width: 100%;
+  margin: 1.5em 0;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+}
+
 /* ---- Burger copy of the left menu (mobile) ----
    .how-doctree mirrors the left column inside the dark drawer; most .leftcol
    rules don't apply here, so the drawer's white-on-dark + blue-heading styles

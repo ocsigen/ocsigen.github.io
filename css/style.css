@@ -394,16 +394,12 @@ li.drawermainmenu-current a {
 
 .main-page-schema-multitier {
   width: 800px;
-  max-width: calc(100vw - 40px);
+  max-width: 100%;
 }
 
 .main-page-section-multitier-schema {
   position: relative;
-  height: 500px;
   padding: 50px 0;
-}
-
-.main-page-section-multitier-schema>p {
   text-align: center;
 }
 
@@ -445,6 +441,8 @@ pre[class*="language-"].main-page-section-js_of_ocaml-js {
 .darkcode code[class*="language-"] {
   text-shadow: none;
   color: white;
+  /* a long line does not make the page wider on a phone */
+  overflow-wrap: anywhere;
 }
 
 .main-page-section-js_of_ocaml-arrow1 {
@@ -462,18 +460,13 @@ pre[class*="language-"].main-page-section-js_of_ocaml-js {
   transform: rotateZ(45deg);
 }
 
-.darkcode .token.number {
+.darkcode .hljs-number {
   color: #ffaa99;
 }
 
-.darkcode .token.keyword {
+.darkcode .hljs-keyword {
   color: #63caff;
   /* light blue */
-}
-
-.darkcode .token.operator {
-  background-color: transparent;
-  color: #ddccbb;
 }
 
 .main-page-section-about {
@@ -509,7 +502,7 @@ pre[class*="language-"].main-page-section-js_of_ocaml-js {
 .main-page-project {
   position: relative;
   width: 400px;
-  max-width: 100vw;
+  max-width: calc(100vw - 40px);
   height: 210px;
   background-color: white;
   background: url("/img/ocsigen-bubbles-shadow-small.png");
@@ -1225,6 +1218,16 @@ p.callout {
   background-color: #eef8ff;
 }
 
+/* The top menu needs about 1110px of window width next to the logo, the
+   search box and the drawer button, and about 1200px on project pages, where
+   the project name follows the logo. On narrower screens it would cover them:
+   hide it there, the drawer has the same entries. */
+@media (max-width: 1199px) {
+  .page-header .mainmenu {
+    visibility: hidden;
+  }
+}
+
 /****** Mobile version ******/
 @media (max-width: 720px) {
   .smallscreen {
@@ -1343,7 +1346,7 @@ p.callout {
 
 @media (min-width: 1200px) {
   body {
-    background-image: url("/img/ocsigen-bubbles-large.png");
+    background-image: url("/img/ocsigen-bubbles-large.svg");
     background-repeat: no-repeat;
     background-position: -800px 0;
     background-attachment: fixed;

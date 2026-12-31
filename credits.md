@@ -14,7 +14,7 @@ It also receives funding from [Jane Street](https://janestreet.com/).
 
 ## Contact
 
-You can send a (private) e-mail to the [development team](mailto:contact@ocsigen.org). However, please prefer [OCaml's discuss](https://discuss.ocaml.org), with tag Ocsigen, for all your technical questions. You can also have a look at the archives of the [public mailing-list](http://sympa.mancoosi.univ-paris-diderot.fr/wws/info/ocsigen) (deprecated).
+You can send a (private) e-mail to the [development team](mailto:contact@ocsigen.org). However, please prefer [OCaml's discuss](https://discuss.ocaml.org), with tag Ocsigen, for all your technical questions. The former public mailing list, hosted by Université Paris Diderot, is closed, and its archives are no longer online.
 
 ## Authors and contributors
 

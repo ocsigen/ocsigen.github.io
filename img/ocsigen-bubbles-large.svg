@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1096 924" width="1096" height="924">
+  <title>Ocsigen bubbles</title>
+  <!-- Every bubble is a <g class="bubble"> (or "surface-drop" for the drops lying
+       on the ring and the disc) with an id and no transform of its own, so that it can
+       be animated independently with CSS or SMIL. CSS transforms apply around the
+       centre of the group (transform-box: fill-box); with SMIL animateTransform, give
+       rotate/scale without a centre and let transform-origin do the rest. -->
+  <style>
+    .bubble, .surface-drop { transform-box: fill-box; transform-origin: center; }
+  </style>
+  <defs>
+    <!-- Bubble body: light cyan at the top left, deep blue at the bottom right -->
+    <radialGradient id="bubble" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#8ad8f8"/>
+      <stop offset="0.45" stop-color="#2cb8ef"/>
+      <stop offset="0.85" stop-color="#0b8fd6"/>
+      <stop offset="1" stop-color="#0a74c2"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="softglow">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Dark spot with a soft light halo, as seen through a drop -->
+    <radialGradient id="spot">
+      <stop offset="0" stop-color="#0a8cd2" stop-opacity="0.85"/>
+      <stop offset="0.4" stop-color="#11a0dc" stop-opacity="0.65"/>
+      <stop offset="0.62" stop-color="#bfe8f9" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="darkspot">
+      <stop offset="0" stop-color="#05509a" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="#0866b0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#0a74c2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Deep soft spot, for drops on dark areas -->
+    <radialGradient id="lensSpot">
+      <stop offset="0" stop-color="#05519b" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#0863ad" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#0b74c0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Main ring -->
+    <radialGradient id="ringFill" gradientUnits="userSpaceOnUse" cx="470" cy="250" r="700">
+      <stop offset="0" stop-color="#2dc9f7"/>
+      <stop offset="0.4" stop-color="#16bbef"/>
+      <stop offset="0.72" stop-color="#03a4e0"/>
+      <stop offset="1" stop-color="#0078c2"/>
+    </radialGradient>
+    <linearGradient id="ringShade" gradientUnits="userSpaceOnUse" x1="560" y1="560" x2="660" y2="830">
+      <stop offset="0" stop-color="#00509c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00509c" stop-opacity="0.6"/>
+    </linearGradient>
+    <!-- Light over the top of the ring, leaning to the left: tilted ellipse -->
+    <radialGradient id="ringLight" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
+                    gradientTransform="translate(450 160) rotate(-30) scale(600 280)">
+      <stop offset="0" stop-color="#dde3f5" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#cfd9f2" stop-opacity="0.6"/>
+      <stop offset="0.8" stop-color="#cdd9f2" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#cdd9f2" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Cyan light inside a bubble, for the part left visible below the ring -->
+    <radialGradient id="cyanGlow">
+      <stop offset="0" stop-color="#3ec6f4" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#3ec6f4" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Core of a small drop on the ring: cyan, slightly deeper than the ring -->
+    <radialGradient id="dropCore">
+      <stop offset="0" stop-color="#0c9fe0" stop-opacity="0.9"/>
+      <stop offset="0.75" stop-color="#14ace8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#14ace8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dark crescent, rim and inner disc -->
+    <linearGradient id="crescent" gradientUnits="userSpaceOnUse" x1="300" y1="250" x2="560" y2="740">
+      <stop offset="0" stop-color="#2f78c0"/>
+      <stop offset="0.35" stop-color="#1c62b0"/>
+      <stop offset="1" stop-color="#2470ba"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="300" y1="650" x2="760" y2="260">
+      <stop offset="0" stop-color="#7d9dd2"/>
+      <stop offset="0.45" stop-color="#97b6e2"/>
+      <stop offset="0.75" stop-color="#a6d9f4"/>
+      <stop offset="1" stop-color="#b6e2f7"/>
+    </linearGradient>
+    <radialGradient id="disc" gradientUnits="userSpaceOnUse" cx="655" cy="375" r="430">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.18" stop-color="#f3fafd"/>
+      <stop offset="0.5" stop-color="#d4e8f7"/>
+      <stop offset="0.8" stop-color="#bdd5ef"/>
+      <stop offset="1" stop-color="#afc6e8"/>
+    </radialGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.15"/>
+    </linearGradient>
+    <!-- Hides the crescent drop over the light rim and the disc -->
+    <radialGradient id="towardsDisc" gradientUnits="userSpaceOnUse" cx="506" cy="455" r="300">
+      <stop offset="0.86" stop-color="#000"/>
+      <stop offset="0.92" stop-color="#fff"/>
+    </radialGradient>
+    <mask id="crescentDropFade" maskUnits="userSpaceOnUse" x="200" y="470" width="240" height="270">
+      <rect x="200" y="470" width="240" height="270" fill="url(#towardsDisc)"/>
+    </mask>
+    <!-- Crescent drop: a white veil without outline, fading out towards the top -->
+    <path id="crescentDropShape" d="M232,500 C250,480 280,505 300,545 C330,600 380,630 405,665 C420,690 402,718 372,714 C330,708 290,660 260,610 C238,570 214,522 232,500 Z"/>
+    <linearGradient id="towardsTop" gradientUnits="userSpaceOnUse" x1="240" y1="490" x2="320" y2="630">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="crescentDropTop" maskUnits="userSpaceOnUse" x="200" y="470" width="240" height="270">
+      <rect x="200" y="470" width="240" height="270" fill="url(#towardsTop)"/>
+    </mask>
+
+    <path id="ringShape" d="M515,92 C538.7,92.8 568.3,95.3 593,100 C617.7,104.7 643.0,113.3 663,120 C683.0,126.7 696.8,132.7 713,140 C729.2,147.3 743.0,153.5 760,164 C777.0,174.5 797.5,188.3 815,203 C832.5,217.7 850.7,234.2 865,252 C879.3,269.8 891.7,290.3 901,310 C910.3,329.7 916.8,348.3 921,370 C925.2,391.7 925.8,417.5 926,440 C926.2,462.5 925.5,485.8 922,505 C918.5,524.2 912.3,539.2 905,555 C897.7,570.8 889.7,582.5 878,600 C866.3,617.5 852.3,640.0 835,660 C817.7,680.0 793.3,703.3 774,720 C754.7,736.7 739.7,747.0 719,760 C698.3,773.0 676.5,786.3 650,798 C623.5,809.7 590.0,822.8 560,830 C530.0,837.2 498.3,841.0 470,841 C441.7,841.0 415.7,836.8 390,830 C364.3,823.2 338.0,811.7 316,800 C294.0,788.3 276.5,775.0 258,760 C239.5,745.0 221.5,728.3 205,710 C188.5,691.7 171.8,670.0 159,650 C146.2,630.0 136.3,610.0 128,590 C119.7,570.0 113.0,550.0 109,530 C105.0,510.0 103.8,487.5 104,470 C104.2,452.5 107.0,438.7 110,425 C113.0,411.3 117.0,400.5 122,388 C127.0,375.5 133.2,362.2 140,350 C146.8,337.8 154.7,326.3 163,315 C171.3,303.7 180.2,293.3 190,282 C199.8,270.7 210.3,259.3 222,247 C233.7,234.7 247.0,222.0 260,208 C273.0,194.0 286.2,176.0 300,163 C313.8,150.0 328.0,138.7 343,130 C358.0,121.3 372.0,116.8 390,111 C408.0,105.2 430.2,98.2 451,95 C471.8,91.8 491.3,91.2 515,92Z"/>
+    <path id="discShape" d="M506,213 C526.8,212.8 548.0,215.3 568,221 C588.0,226.7 608.0,236.3 626,247 C644.0,257.7 660.7,270.3 676,285 C691.3,299.7 707.3,316.7 718,335 C728.7,353.3 735.5,375.0 740,395 C744.5,415.0 745.7,434.7 745,455 C744.3,475.3 741.8,497.3 736,517 C730.2,536.7 720.0,555.0 710,573 C700.0,591.0 690.0,610.0 676,625 C662.0,640.0 644.0,652.7 626,663 C608.0,673.3 588.0,681.7 568,687 C548.0,692.3 526.7,694.8 506,695 C485.3,695.2 464.0,693.3 444,688 C424.0,682.7 404.2,673.3 386,663 C367.8,652.7 350.0,640.5 335,626 C320.0,611.5 306.5,594.0 296,576 C285.5,558.0 277.0,538.2 272,518 C267.0,497.8 266.0,476.0 266,455 C266.0,434.0 267.0,412.2 272,392 C277.0,371.8 285.0,351.5 296,334 C307.0,316.5 322.5,300.7 338,287 C353.5,273.3 371.5,262.8 389,252 C406.5,241.2 423.5,228.5 443,222 C462.5,215.5 485.2,213.2 506,213Z"/>
+    <clipPath id="ringClip"><use href="#ringShape" xlink:href="#ringShape"/></clipPath>
+    <clipPath id="discClip"><use href="#discShape" xlink:href="#discShape"/></clipPath>
+
+    <!-- Generic water drop, drawn in a 100x110 box -->
+    <symbol id="drop" viewBox="0 0 100 110" preserveAspectRatio="none">
+      <path d="M52,3 C80,3 98,28 97,58 C96,88 77,107 50,107 C22,107 3,86 3,57 C3,26 24,3 52,3 Z" fill="url(#bubble)"/>
+      <path d="M8,50 C10,25 30,8 52,8 C40,14 28,26 24,42 C20,52 12,58 8,50 Z" fill="#fff" fill-opacity="0.25"/>
+      <path d="M46,8 C63,8 79,15 87,31 C95,50 92,79 81,97 C75,104 67,102 65,92 C61,72 61,52 55,39 C51,29 39,26 39,18 C39,12 41,8 46,8 Z" fill="url(#gloss)" fill-opacity="0.55"/>
+      <path d="M9,64 C10,54 19,54 23,64 C27,75 31,87 27,95 C21,97 11,85 9,64 Z" fill="#fff" fill-opacity="0.2" stroke="#fff" stroke-opacity="0.35" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+      <circle cx="25" cy="30" r="10" fill="#fff" fill-opacity="0.25" stroke="#fff" stroke-opacity="0.45" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+      <circle cx="52" cy="92" r="10" fill="url(#darkspot)"/>
+      <circle cx="58" cy="20" r="10" fill="url(#glow)"/>
+      <ellipse cx="50" cy="62" rx="40" ry="34" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </defs>
+
+  <!-- Free bubbles, behind the ring -->
+  <g id="bubbles">
+    <g id="bubble-left-small" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="29" y="221" width="55" height="65" transform="rotate(18 56 253)"/>
+    </g>
+    <g id="bubble-left-tiny" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="50" y="318" width="15" height="15"/>
+    </g>
+    <g id="bubble-top" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="536" y="41" width="31" height="28" transform="rotate(-25 551 55)"/>
+    </g>
+    <g id="bubble-right" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="946" y="167" width="91" height="103" transform="rotate(-8 991 218)"/>
+    </g>
+    <g id="bubble-right-small" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="1040" y="141" width="31" height="35" transform="rotate(-35 1055 158)"/>
+    </g>
+    <g id="bubble-right-low" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="920" y="584" width="30" height="33" transform="rotate(15 935 600)"/>
+    </g>
+    <g id="bubble-right-tiny" class="bubble">
+      <use xlink:href="#drop" href="#drop" x="844" y="669" width="15" height="14"/>
+    </g>
+    <g id="bubble-left" class="bubble">
+      <path d="M205,160 C223.7,157.5 246.2,163.3 262,170 C277.8,176.7 295.3,185.0 300,200 C304.7,215.0 300.0,240.0 290,260 C280.0,280.0 258.3,304.7 240,320 C221.7,335.3 196.7,347.3 180,352 C163.3,356.7 151.3,353.3 140,348 C128.7,342.7 118.2,331.3 112,320 C105.8,308.7 102.5,295.0 103,280 C103.5,265.0 107.2,245.8 115,230 C122.8,214.2 135.0,196.7 150,185 C165.0,173.3 186.3,162.5 205,160Z" fill="url(#bubble)"/>
+      <path d="M147,222 C145,195 190,168 235,172 C262,175 275,190 262,203 C242,215 210,210 190,226 C172,240 149,240 147,222 Z" fill="url(#gloss)" fill-opacity="0.6"/>
+      <circle cx="150" cy="246" r="11" fill="#fff" fill-opacity="0.25" stroke="#fff" stroke-opacity="0.5" stroke-width="0.7"/>
+      <path d="M108,288 C108,270 122,272 126,288 C130,304 136,318 130,330 C120,332 108,310 108,288 Z" fill="#fff" fill-opacity="0.18" stroke="#fff" stroke-opacity="0.35" stroke-width="0.6"/>
+      <circle cx="152" cy="326" r="34" fill="url(#spot)"/>
+      <circle cx="190" cy="168" r="16" fill="url(#softglow)"/>
+    </g>
+    <g id="bubble-bottom-small" class="bubble">
+      <path d="M692,797 C701,797 707,808 707,820 C707,833 701,843 692,843 C683,843 677,833 677,820 C677,808 683,797 692,797 Z" fill="url(#bubble)"/>
+      <path d="M697,804 C703,808 705,818 704,828 C703,835 699,836 698,830 C697,820 694,810 697,804 Z" fill="#fff" fill-opacity="0.45"/>
+    </g>
+    <g id="bubble-bottom" class="bubble">
+      <path d="M585,680 C643,680 690,727 690,785 C690,843 643,890 585,890 C527,890 480,843 480,785 C480,727 527,680 585,680 Z" fill="url(#bubble)"/>
+      <ellipse cx="575" cy="842" rx="70" ry="40" fill="url(#cyanGlow)"/>
+      <path d="M505,842 C515,835 540,846 556,858 C566,866 562,876 548,874 C530,870 510,856 505,842 Z" fill="url(#gloss)" fill-opacity="0.55"/>
+      <path d="M622,816 C628,806 646,808 650,826 C653,840 652,850 644,852 C632,854 618,836 622,816 Z" fill="url(#gloss)" fill-opacity="0.6" stroke="#fff" stroke-opacity="0.35" stroke-width="0.6"/>
+      <circle cx="638" cy="850" r="15" fill="url(#lensSpot)"/>
+      <ellipse cx="586" cy="830" rx="78" ry="50" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6"/>
+    </g>
+    <g id="bubble-right-middle" class="bubble">
+      <path d="M905,480 C914.2,469.3 927.2,474.0 935,476 C942.8,478.0 948.7,485.5 952,492 C955.3,498.5 956.0,507.0 955,515 C954.0,523.0 951.0,533.3 946,540 C941.0,546.7 932.7,552.3 925,555 C917.3,557.7 907.5,558.5 900,556 C892.5,553.5 879.2,552.7 880,540 C880.8,527.3 895.8,490.7 905,480Z" fill="url(#bubble)"/>
+      <path d="M930,481 C945,483 953,500 950,516 C948,526 940,528 936,520 C932,508 922,500 930,481 Z" fill="#fff" fill-opacity="0.3"/>
+      <circle cx="923" cy="503" r="5" fill="#fff" fill-opacity="0.3" stroke="#fff" stroke-opacity="0.6" stroke-width="0.6"/>
+    </g>
+  </g>
+
+  <!-- Main ring -->
+  <g id="ring">
+    <use href="#ringShape" xlink:href="#ringShape" fill="url(#ringFill)"/>
+    <g clip-path="url(#ringClip)">
+      <rect width="1096" height="924" fill="url(#ringShade)"/>
+      <rect width="1096" height="924" fill="url(#ringLight)"/>
+      <!-- soft glare at the top -->
+      <ellipse cx="545" cy="172" rx="110" ry="70" fill="url(#softglow)" fill-opacity="0.8"/>
+      <!-- spots of light -->
+      <circle cx="920" cy="440" r="12" fill="url(#glow)"/>
+      <circle cx="690" cy="690" r="16" fill="url(#glow)" fill-opacity="0.7"/>
+      <circle cx="360" cy="735" r="12" fill="url(#glow)" fill-opacity="0.6"/>
+      <!-- faint outlines of large flat drops -->
+      <g fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7">
+        <circle cx="480" cy="290" r="135"/>
+        <circle cx="760" cy="300" r="95"/>
+        <circle cx="185" cy="460" r="85"/>
+        <circle cx="330" cy="660" r="80"/>
+        <circle cx="660" cy="720" r="95"/>
+        <circle cx="860" cy="470" r="70"/>
+      </g>
+    </g>
+    <!-- Drops lying on the ring: the clip stays put while each drop moves -->
+    <g id="ring-drops" clip-path="url(#ringClip)">
+      <g id="surface-drop-2" class="surface-drop">
+        <circle cx="743" cy="199" r="14" fill="url(#softglow)"/>
+        <circle cx="747" cy="202" r="9" fill="url(#dropCore)"/>
+        <circle cx="746" cy="202" r="31" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7"/>
+      </g>
+      <g id="surface-drop-3" class="surface-drop">
+        <circle cx="900" cy="522" r="34" fill="url(#spot)"/>
+        <circle cx="900" cy="522" r="50" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7"/>
+      </g>
+      <g id="surface-drop-4" class="surface-drop">
+        <circle cx="390" cy="155" r="12" fill="url(#glow)"/>
+        <circle cx="368" cy="152" r="10" fill="url(#softglow)"/>
+        <circle cx="380" cy="152" r="40" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7"/>
+      </g>
+      <g id="surface-drop-5" class="surface-drop">
+        <circle cx="270" cy="662" r="14" fill="url(#glow)" fill-opacity="0.8"/>
+        <circle cx="270" cy="662" r="42" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7"/>
+      </g>
+      <g id="surface-drop-6" class="surface-drop">
+        <circle cx="120" cy="505" r="14" fill="url(#glow)" fill-opacity="0.8"/>
+        <circle cx="120" cy="505" r="24" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.7"/>
+      </g>
+      <g id="surface-drop-7" class="surface-drop">
+        <circle cx="486" cy="831" r="21" fill="url(#lensSpot)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Dark crescent, light rim, inner disc -->
+  <g id="core">
+    <path d="M506,200 C479.5,200.8 462.2,204.2 441,210 C419.8,215.8 398.5,224.5 379,235 C359.5,245.5 341.5,258.7 324,273 C306.5,287.3 289.0,302.8 274,321 C259.0,339.2 243.8,359.7 234,382 C224.2,404.3 218.0,429.8 215,455 C212.0,480.2 212.0,507.3 216,533 C220.0,558.7 227.0,585.7 239,609 C251.0,632.3 269.0,654.5 288,673 C307.0,691.5 329.5,708.7 353,720 C376.5,731.3 403.5,738.2 429,741 C454.5,743.8 481.8,741.8 506,737 C530.2,732.2 551.7,722.2 574,712 C596.3,701.8 619.0,689.7 640,676 C661.0,662.3 680.0,649.3 700,630 C720.0,610.7 745.8,589.2 760,560 C774.2,530.8 785.0,493.3 785,455 C785.0,416.7 774.2,364.2 760,330 C745.8,295.8 726.7,270.8 700,250 C673.3,229.2 632.3,213.3 600,205 C567.7,196.7 532.5,199.2 506,200Z" fill="url(#crescent)"/>
+    <path d="M506,196 C530.5,193.0 565.7,192.2 590,194 C614.3,195.8 631.7,198.3 652,207 C672.3,215.7 694.7,229.3 712,246 C729.3,262.7 743.7,285.0 756,307 C768.3,329.0 778.2,353.3 786,378 C793.8,402.7 802.7,429.5 803,455 C803.3,480.5 797.3,507.8 788,531 C778.7,554.2 762.8,575.5 747,594 C731.2,612.5 711.8,628.2 693,642 C674.2,655.8 653.8,665.8 634,677 C614.2,688.2 595.3,703.3 574,709 C552.7,714.7 528.5,711.5 506,711 C483.5,710.5 460.8,710.8 439,706 C417.2,701.2 394.7,693.0 375,682 C355.3,671.0 336.7,656.2 321,640 C305.3,623.8 291.7,604.7 281,585 C270.3,565.3 261.8,543.7 257,522 C252.2,500.3 250.5,476.8 252,455 C253.5,433.2 258.8,411.3 266,391 C273.2,370.7 283.3,350.7 295,333 C306.7,315.3 321.0,299.7 336,285 C351.0,270.3 367.2,257.2 385,245 C402.8,232.8 422.8,220.2 443,212 C463.2,203.8 481.5,199.0 506,196Z" fill="url(#rim)"/>
+    <!-- drop lying across the edge of the light rim, above it -->
+    <g id="surface-drop-1" class="surface-drop">
+      <circle cx="738" cy="281" r="18" fill="url(#dropCore)" fill-opacity="0.9"/>
+      <circle cx="718" cy="281" r="17" fill="url(#softglow)" fill-opacity="0.6"/>
+    </g>
+    <use href="#discShape" xlink:href="#discShape" fill="url(#disc)"/>
+    <!-- Brighter right part of the disc: one shape with a rounded tip at the top left,
+         slightly over the rim, and an S-shaped left edge; its right edge follows the disc -->
+    <path d="M430,238 C424,226 436,212 470,208 C500,204 540,207 568,216 C590,223 608,236 626,247 C644.0,257.7 660.7,270.3 676,285 C691.3,299.7 707.3,316.7 718,335 C728.7,353.3 735.5,375.0 740,395 C744.5,415.0 745.7,434.7 745,455 C744.3,475.3 741.8,497.3 736,517 C730.2,536.7 720.0,555.0 710,573 C700.0,591.0 690.0,610.0 676,625 C662.0,640.0 644.0,652.7 626,663 C600,640 572,610 560,575 C545,530 535,470 533,400 C531,330 528,295 505,272 C485,252 455,250 440,245 C434,243 431,241 430,238 Z" fill="url(#lens)" fill-opacity="0.55"/>
+    <g clip-path="url(#discClip)">
+      <circle cx="655" cy="378" r="130" fill="url(#softglow)" fill-opacity="0.9"/>
+      <circle cx="430" cy="300" r="110" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.7"/>
+    </g>
+    <g id="disc-drops" clip-path="url(#discClip)">
+      <g id="disc-drop-1" class="surface-drop">
+        <circle cx="470" cy="305" r="22" fill="#e8f1fb" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.3" stroke-width="0.7"/>
+      </g>
+      <g id="disc-drop-2" class="surface-drop">
+        <circle cx="328" cy="346" r="16" fill="url(#softglow)" fill-opacity="0.6"/>
+      </g>
+      <g id="disc-drop-3" class="surface-drop">
+        <circle cx="586" cy="632" r="10" fill="url(#glow)" fill-opacity="0.8"/>
+      </g>
+      <g id="disc-drop-4" class="surface-drop">
+        <circle cx="628" cy="670" r="34" fill="#4a86c8" fill-opacity="0.12"/>
+      </g>
+    </g>
+    <!-- White veil over the crescent. The mask hiding it over the rim and the disc
+         sits outside the animated group, so it stays tied to the disc. -->
+    <g mask="url(#crescentDropFade)">
+      <g id="crescent-drop" class="surface-drop">
+        <use href="#crescentDropShape" xlink:href="#crescentDropShape" fill="#fff" fill-opacity="0.4" mask="url(#crescentDropTop)"/>
+      </g>
+    </g>
+    <!-- thin bright edge of the rim on the right -->
+    <path d="M652,207 C700,225 760,290 786,378 C800,430 806,480 788,531" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -30,6 +30,10 @@ A single codebase compiles to a **Web app** and to **mobile apps** for iOS and A
 
 ![Multi-tier](/img/multitier-multiplatform.svg)
 
+**You can even do without a server.** This guided tour shows how: it is a single OCaml program, running in your browser and published as static files.
+
+[Take the tour](/client-only-examples/)
+
 ## Js\_of\_ocaml / Wasm\_of\_ocaml
 
 ### Your OCaml code, running in the browser at near-native speed

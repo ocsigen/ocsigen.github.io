@@ -42,6 +42,7 @@
     <p data-wodoc-page="ocsigenserver"><a href="/ocsigenserver/">Server</a></p>
     <p data-wodoc-page="lwt"><a href="/lwt/">Lwt</a></p>
     <p data-wodoc-page="tyxml"><a href="/tyxml/">Tyxml</a></p>
+    <p data-wodoc-page="ocsigen-toolkit"><a href="/ocsigen-toolkit/">Toolkit</a></p>
     <p data-wodoc-page="ocsigen-start"><a href="/ocsigen-start/">Start</a></p>
   </div>
 
@@ -89,8 +90,15 @@
 
   <div class="project-page">
     <div class="rightcol">
-      <header class="odoc-preamble"><h1 id="installing-ocsigen">Installing Ocsigen</h1><p>All Ocsigen packages are available via <a href="https://opam.ocaml.org/">opam</a>, the OCaml package manager.</p></header>
-      <div class="odoc-content"><h3 id="full-stack-web-and-mobile-apps">Full-stack Web and mobile apps</h3><p>For client-server applications with mobile support, start with <a href="/ocsigen-start/">Ocsigen Start</a>:</p><pre class="language-sh"><code>$ opam install ocsigen-start</code></pre><p>Then read the <a href="/tuto/latest/basics.html">getting started guide</a>.</p><h3 id="server-side-websites">Server-side websites</h3><p>For traditional websites with minimal client-side code, <a href="/eliom/">Eliom</a> alone is enough:</p><pre class="language-sh"><code>$ opam install ocsipersist-sqlite-config eliom</code></pre><p>See the <a href="/tuto/latest/basics-server.html">server-side programming documentation</a>.</p><h3 id="more-resources">More resources</h3><p>Browse all <a href="/tuto/">tutorials</a> to find the best starting point for your project.</p></div>
+      <header class="odoc-preamble"><h1 id="installing-ocsigen">Installing Ocsigen</h1><p>All Ocsigen packages are available via <a href="https://opam.ocaml.org/">opam</a>, the OCaml package manager. Eliom and Ocsigen Server need OCaml 4.14 or later, and Ocsigen Start needs OCaml 5.1 or later.</p></header>
+      <div class="odoc-content"><h3 id="full-stack-web-and-mobile-apps">Full-stack Web and mobile apps</h3><p>For client-server applications with mobile support, start with <a href="/ocsigen-start/">Ocsigen Start</a>. It needs the PostgreSQL server, NPM and a SASS compiler (<code>sassc</code> or <code>sass</code>). On Debian-based systems:</p><pre class="language-sh"><code>$ apt install postgresql npm sassc</code></pre><p>Then install Ocsigen Start, generate an application from its template, and run it:</p><pre class="language-sh"><code>$ opam install ocsigen-start
+$ eliom-distillery -name myapp -template os
+$ cd myapp
+$ make db-init &amp;&amp; make db-create &amp;&amp; make db-update
+$ make test.byte</code></pre><p>The application runs at <code>http://localhost:8080</code>. See <a href="/tuto/latest/start.html">Your first app in 5 minutes</a> for the details, then read the <a href="/tuto/latest/basics.html">getting started guide</a>.</p><p>You can also install the <a href="https://ocaml.org/p/ocsigen"><code>ocsigen</code> package</a> instead of <code>ocsigen-start</code>. It installs the whole stack that the tutorial uses (Eliom, Ocsigen Server, Ocsigen Start, Ocsigen Toolkit and Ocsipersist), and carries the tutorial as its documentation:</p><pre class="language-sh"><code>$ opam install ocsigen</code></pre><h3 id="client-server-apps-with-eliom-alone">Client-server apps with Eliom alone</h3><p>For a client-server application without Ocsigen Start, install <a href="/eliom/">Eliom</a>, which comes with <code>eliom-distillery</code>. Generate a project from the <code>app</code> template of Eliom, then install its dependencies:</p><pre class="language-sh"><code>$ opam install eliom
+$ eliom-distillery -name myapp -template app
+$ cd myapp
+$ opam install --deps-only .</code></pre><p>The <code>README.md</code> of the generated project explains how to run it. The <a href="/tuto/latest/application.html">client-server application tutorial</a> starts from this template.</p><h3 id="server-side-websites">Server-side websites</h3><p>For traditional websites with minimal client-side code, <a href="/eliom/">Eliom</a> alone is enough:</p><pre class="language-sh"><code>$ opam install ocsipersist-sqlite-config eliom</code></pre><p>See the <a href="/tuto/latest/basics-server.html">server-side programming documentation</a>.</p><h3 id="ocsigen-server-alone">Ocsigen Server alone</h3><p><a href="/ocsigenserver/">Ocsigen Server</a>, the Web server, also works without Eliom, for example to serve static files. Use it as a library in your own executable, or as the <code>ocsigenserver</code> command with a configuration file:</p><pre class="language-sh"><code>$ opam install ocsigenserver</code></pre><p>See the section on Ocsigen Server in the <a href="/tuto/latest/basics-server.html#ocsigen-server:-a-full-featured-extensible-web-server-in-ocaml">server-side programming documentation</a>.</p><h3 id="more-resources">More resources</h3><p>Browse all <a href="/tuto/">tutorials</a> to find the best starting point for your project.</p></div>
     </div>
   </div>
 

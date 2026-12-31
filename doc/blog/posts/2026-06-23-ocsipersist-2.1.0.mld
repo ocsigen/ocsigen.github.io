@@ -90,5 +90,5 @@ opam install ocsipersist ocsipersist-sqlite
 the other backends). The full list of changes is in the
 {{:https://github.com/ocsigen/ocsipersist/releases/tag/2.1.0}release notes}.
 
-This is also a step on the {{:/blog/posts/2026-06-19-status-of-the-ocsigen-project.html}roadmap}
+This is also a step on the {{:/blog/posts/status-of-the-ocsigen-project.html}roadmap}
 we shared recently: next up for Ocsipersist is a fast, 100% OCaml backend.

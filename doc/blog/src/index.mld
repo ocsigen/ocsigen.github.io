@@ -3,3 +3,5 @@
 News and articles about Ocsigen, OCaml and Web development. The latest posts:
 
 {%wodoc:blog-latest%}
+
+Older posts (2015 to 2020) are in the {{:/blog-archive/}blog archive}.

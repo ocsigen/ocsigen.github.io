@@ -54,4 +54,4 @@ opam install ocsipersist ocsipersist-sqlite
 ```
 (replace `ocsipersist-sqlite` with `ocsipersist-pgsql` or `ocsipersist-dbm` for the other backends). The full list of changes is in the [release notes](https://github.com/ocsigen/ocsipersist/releases/tag/2.1.0).
 
-This is also a step on the [roadmap](/blog/posts/2026-06-19-status-of-the-ocsigen-project.html) we shared recently: next up for Ocsipersist is a fast, 100% OCaml backend.
+This is also a step on the [roadmap](/blog/posts/status-of-the-ocsigen-project.html) we shared recently: next up for Ocsipersist is a fast, 100% OCaml backend.
